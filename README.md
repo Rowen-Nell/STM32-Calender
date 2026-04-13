@@ -115,7 +115,6 @@ build/Debug/
 build/Release/
 ```
 
-具体输出文件名跟 CMake 目标名一致：`2026_04_13_01-Calender`。
 
 ## 烧录
 
