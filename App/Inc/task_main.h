@@ -14,12 +14,14 @@
 #include "usart.h"
 #include "oled.h"
 #include "rtc_user.h"
+#include "knob_user.h"
 
 #include <stdio.h>
 #include <string.h>
 
 void MainTaskInit();
 void MainTask();
-
+void KnobUser_Init();
+void KnobLoop();
 
 #endif /* INC_TASK_MAIN_H_ */

@@ -1,3 +1,10 @@
+/*
+ * task_main.c
+ *
+ *  Created on: 2024年6月20日
+ *              Author: RN
+ */
+
 #include "task_main.h"
 #include "font.h"
 #include "oled.h"
@@ -30,10 +37,11 @@ void MainTaskInit() {
   HAL_Delay(20);
   OLED_Init();
   RTC_USER_Init();
-
+  KnobUser_Init();
 }
 
 void MainTask() {
+  KnobLoop();
   OLED_NewFrame();
 
   struct tm *now = RTC_USER_GetTime();
