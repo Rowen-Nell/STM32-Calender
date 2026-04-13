@@ -37,5 +37,5 @@ void KnobLoop() {
     // 旋钮逆时针旋转
     // 在这里添加逆时针旋转的处理代码，例如减少时间等
   }
-  setCounter(COUNTER_INIT_VALUE)
+  setCounter(COUNTER_INIT_VALUE);
 }
