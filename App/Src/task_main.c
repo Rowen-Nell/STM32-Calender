@@ -10,12 +10,24 @@
 #include "oled.h"
 #include "rtc_user.h"
 #include "stm32f1xx_hal.h"
+#include "stm32f1xx_hal_uart.h"
+#include "usart.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <sys/_intsup.h>
 
 char weekday_str[7][10] = {"Sunday",   "Monday", "Tuesday", "Wednesday",
                            "Thursday", "Friday", "Saturday"};
+
+void onKnobForward() {
+char message[] = "Forward";
+  HAL_UART_Transmit(&huart2, (uint8_t *)message, strlen(message), HAL_MAX_DELAY);
+}
+
+void onKnobBackward() {
+  char message[] = "Backward";
+  HAL_UART_Transmit(&huart2, (uint8_t *)message, strlen(message), HAL_MAX_DELAY);
+}
 
 void showTime(struct tm *time) {
   // 显示日期
@@ -38,6 +50,8 @@ void MainTaskInit() {
   OLED_Init();
   RTC_USER_Init();
   KnobUser_Init();
+  Knob_setForwardCallback(onKnobForward);
+  Knob_setBackwardCallback(onKnobBackward);
 }
 
 void MainTask() {
