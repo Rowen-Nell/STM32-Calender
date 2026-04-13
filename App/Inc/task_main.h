@@ -1,3 +1,12 @@
+/*
+ * task_main.h
+ *
+ *  Created on: 2024年6月20日
+ *
+ *      Author: RN
+ */
+
+
 #ifndef INC_TASK_MAIN_H_
 #define INC_TASK_MAIN_H_
 
@@ -6,6 +15,11 @@
 #include "oled.h"
 #include "rtc_user.h"
 
-void Task_Main(void *argument);
+#include <stdio.h>
+#include <string.h>
+
+void MainTaskInit();
+void MainTask();
+
 
 #endif /* INC_TASK_MAIN_H_ */
